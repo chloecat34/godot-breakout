@@ -1,4 +1,4 @@
-[gd_scene load_steps=10 format=3 uid="uid://pyouqlnrhc1v"]
+[gd_scene load_steps=13 format=3 uid="uid://pyouqlnrhc1v"]
 
 [ext_resource type="PackedScene" uid="uid://b1jflkp1ptftm" path="res://scenes/Paddle.tscn" id="1_vh257"]
 [ext_resource type="Script" uid="uid://dgs4imxio38tu" path="res://scenes/GameScene.cs" id="1_xy3my"]
@@ -9,6 +9,13 @@
 [ext_resource type="PackedScene" uid="uid://dkpg6xwwkbj1o" path="res://scenes/bricks/GreenBrick.tscn" id="5_j40tv"]
 [ext_resource type="PackedScene" uid="uid://bws2pc3upfa6o" path="res://scenes/bricks/CyanBrick.tscn" id="6_6pl24"]
 [ext_resource type="PackedScene" uid="uid://b1vulepr175st" path="res://scenes/bricks/BlueBrick.tscn" id="7_w22tq"]
+[ext_resource type="PackedScene" uid="uid://b3xrdqeaqlgwq" path="res://scenes/Ball.tscn" id="10_yrli1"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_yrli1"]
+size = Vector2(40, 720)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_j40tv"]
+size = Vector2(720, 40)
 
 [node name="GameScene" type="Node2D"]
 script = ExtResource("1_xy3my")
@@ -21,5 +28,29 @@ mouse_filter = 2
 color = Color(0, 0, 0, 1)
 
 [node name="Paddle" parent="." instance=ExtResource("1_vh257")]
-position = Vector2(320, 660)
+position = Vector2(310, 660)
 script = ExtResource("3_cxv17")
+
+[node name="Ball" parent="." instance=ExtResource("10_yrli1")]
+position = Vector2(350, 350)
+
+[node name="Wall1" type="StaticBody2D" parent="."]
+collision_mask = 0
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Wall1"]
+position = Vector2(-20, 360)
+shape = SubResource("RectangleShape2D_yrli1")
+
+[node name="Wall2" type="StaticBody2D" parent="."]
+collision_mask = 0
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Wall2"]
+position = Vector2(740, 360)
+shape = SubResource("RectangleShape2D_yrli1")
+
+[node name="Wall3" type="StaticBody2D" parent="."]
+collision_mask = 0
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Wall3"]
+position = Vector2(360, -20)
+shape = SubResource("RectangleShape2D_j40tv")
