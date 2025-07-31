@@ -18,4 +18,11 @@ public partial class Brick : StaticBody2D
 	{
 		GetNode<ColorRect>("ColorRect").Color = Color;
 	}
+
+    // Runs when the brick is hit
+    public void OnHit() {
+        // TODO: Add to score
+
+        QueueFree();
+    }
 }

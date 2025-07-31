@@ -27,6 +27,12 @@ public partial class Ball : CharacterBody2D
         if (collision != null)
         {
             Velocity = Velocity.Bounce(collision.GetNormal());
+
+            var collider = collision.GetCollider();
+
+            if (collider is Brick) {
+                (collider as Brick).OnHit();
+            }
         }
     }
 }
