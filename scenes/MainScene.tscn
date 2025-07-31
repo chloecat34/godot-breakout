@@ -10,4 +10,5 @@ TitleScreenScene = ExtResource("2_ibiss")
 [node name="Background" type="ColorRect" parent="."]
 offset_right = 768.0
 offset_bottom = 768.0
+mouse_filter = 2
 color = Color(0, 0, 0, 1)
