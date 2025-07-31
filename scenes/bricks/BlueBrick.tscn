@@ -1,0 +1,7 @@
+[gd_scene load_steps=2 format=3 uid="uid://b1vulepr175st"]
+
+[ext_resource type="PackedScene" uid="uid://c0exhpimxvq74" path="res://scenes/bricks/Brick.tscn" id="1_linnv"]
+
+[node name="Brick" instance=ExtResource("1_linnv")]
+Score = 1
+Color = Color(2.69532e-06, 0.777743, 0.974606, 1)
