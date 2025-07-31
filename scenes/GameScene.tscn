@@ -1,9 +1,18 @@
-[gd_scene format=3 uid="uid://pyouqlnrhc1v"]
+[gd_scene load_steps=4 format=3 uid="uid://pyouqlnrhc1v"]
+
+[ext_resource type="PackedScene" uid="uid://b1jflkp1ptftm" path="res://scenes/Paddle.tscn" id="1_vh257"]
+[ext_resource type="Script" uid="uid://dgs4imxio38tu" path="res://scenes/GameScene.cs" id="1_xy3my"]
+[ext_resource type="Script" uid="uid://bt7xqwrofvao" path="res://scenes/Paddle.cs" id="3_cxv17"]
 
 [node name="GameScene" type="Node2D"]
+script = ExtResource("1_xy3my")
 
 [node name="Background" type="ColorRect" parent="."]
-offset_right = 768.0
-offset_bottom = 768.0
+offset_right = 720.0
+offset_bottom = 720.0
 mouse_filter = 2
 color = Color(0, 0, 0, 1)
+
+[node name="Paddle" parent="." instance=ExtResource("1_vh257")]
+position = Vector2(320, 660)
+script = ExtResource("3_cxv17")

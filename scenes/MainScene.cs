@@ -41,5 +41,11 @@ public partial class MainScene : Node2D
     {
         // Start the game
         RemoveChild(CurrentScene);
+
+        var gameScene = GameScene.Instantiate<GameScene>();
+
+        CurrentScene = gameScene;
+
+        AddChild(CurrentScene);
     }
 }
