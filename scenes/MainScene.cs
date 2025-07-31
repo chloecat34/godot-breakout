@@ -12,7 +12,7 @@ public partial class MainScene : Node2D
     public PackedScene GameScene;
 
     // Current loaded scene (can be null if no scene is loaded)
-    private Node2D CurrentScene;
+    private Node2D CurrentScene { get; set; }
 
     public override void _Ready()
     {
