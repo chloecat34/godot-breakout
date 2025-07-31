@@ -4,4 +4,4 @@
 
 [node name="Brick" instance=ExtResource("1_xbbby")]
 Score = 4
-Color = Color(0.842644, 0.690119, 0, 1)
+Color = Color(0.806509, 0.707376, 0, 1)

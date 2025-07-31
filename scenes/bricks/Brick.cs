@@ -4,7 +4,7 @@ using System;
 public partial class Brick : StaticBody2D
 {
 	public const float BRICK_WIDTH = 40;
-	public const float BRICK_HEIGHT = 15;
+	public const float BRICK_HEIGHT = 20;
 
 	// Score gotten from breaking a brick
 	[Export]
