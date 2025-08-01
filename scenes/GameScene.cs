@@ -16,6 +16,9 @@ public partial class GameScene : Node2D
     // Offset from the bricks to the ball
     private const float BALL_OFFSET = 50;
 
+    // Speed multiplier for a brick per upgrade
+    private const float BRICK_SPEED_MULTI = 1.2F;
+
     // Layers of bricks to display, from top to bottom.
     [Export]
     public Godot.Collections.Array<PackedScene> BrickLayers;
@@ -30,6 +33,9 @@ public partial class GameScene : Node2D
     private Label _scoreLabel;
 
     private int _score;
+
+    // Current tier of brick speed boost
+    private int _brickSpeedBoost;
 
     public override void _Ready()
     {
@@ -74,9 +80,17 @@ public partial class GameScene : Node2D
         _ball.Resume();
     }
 
-    private void OnBrickHit(int score)
+    private void OnBrickHit(int score, int speedBoost)
     {
         _score += score;
         _scoreLabel.Text = $"Score: {_score}";
+
+        if (speedBoost > _brickSpeedBoost)
+        {
+            _brickSpeedBoost = speedBoost;
+
+            // Speed up ball
+            _ball.SpeedMultiplier = (float)Math.Pow(BRICK_SPEED_MULTI, _brickSpeedBoost);
+        }
     }
 }

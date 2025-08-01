@@ -5,3 +5,4 @@
 [node name="Brick" instance=ExtResource("1_hfw7a")]
 Score = 7
 Color = Color(0.987641, 0.603115, 2.69532e-06, 1)
+BrickSpeedBoost = 2
