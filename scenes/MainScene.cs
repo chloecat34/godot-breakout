@@ -12,7 +12,7 @@ public partial class MainScene : Node2D
     public PackedScene GameScene;
 
     // Current loaded scene (can be null if no scene is loaded)
-    private Node2D CurrentScene { get; set; }
+    private Node2D _currentScene;
 
     public override void _Ready()
     {
@@ -22,9 +22,9 @@ public partial class MainScene : Node2D
     // Set up the title screen
     private void SetUpTitleScreen()
     {
-        if (CurrentScene != null)
+        if (_currentScene != null)
         {
-            RemoveChild(CurrentScene);
+            RemoveChild(_currentScene);
         }
 
         var titleScene = TitleScreenScene.Instantiate<TitleScreen>();
@@ -32,20 +32,20 @@ public partial class MainScene : Node2D
         // Set up listener for the game start
         titleScene.StartGame += OnStartGame;
 
-        CurrentScene = titleScene;
+        _currentScene = titleScene;
 
-        AddChild(CurrentScene);
+        AddChild(_currentScene);
     }
 
     private void OnStartGame()
     {
         // Start the game
-        RemoveChild(CurrentScene);
+        RemoveChild(_currentScene);
 
         var gameScene = GameScene.Instantiate<GameScene>();
 
-        CurrentScene = gameScene;
+        _currentScene = gameScene;
 
-        AddChild(CurrentScene);
+        AddChild(_currentScene);
     }
 }

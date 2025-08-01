@@ -1,19 +1,37 @@
 using Godot;
 using System;
 
+// Current state of the game
+public enum GameState
+{
+    NotStarted, // In between rounds
+    Playing, // Currently active
+    Paused
+}
+
 public partial class GameScene : Node2D
 {
     private const float BRICKS_OFFSET = 100;
 
+    // Offset from the bricks to the ball
+    private const float BALL_OFFSET = 50;
+
     // Layers of bricks to display, from top to bottom.
     [Export]
-    public Godot.Collections.Array<PackedScene> BrickLayers { get; set; }
+    public Godot.Collections.Array<PackedScene> BrickLayers;
+
+    [Export]
+    public PackedScene BallScene;
+
+    private GameState _state = GameState.NotStarted;
+
+    private Ball _ball;
 
     public override void _Ready()
     {
         for (int i = 0; i < BrickLayers.Count; i++)
         {
-            float yValue = 100 + i * Brick.BRICK_HEIGHT;
+            float yValue = BRICKS_OFFSET + i * Brick.BRICK_HEIGHT;
 
             var brickScene = BrickLayers[i];
 
@@ -24,5 +42,26 @@ public partial class GameScene : Node2D
                 AddChild(brick);
             }
         }
+
+        SetUpBall();
+    }
+
+    // Sets up the ball
+    private void SetUpBall()
+    {
+        _ball = BallScene.Instantiate<Ball>();
+
+        _ball.Position = new Vector2(
+            (GameConstants.GAME_WIDTH - Ball.BALL_SIZE) / 2,
+            BRICKS_OFFSET + Brick.BRICK_HEIGHT * BrickLayers.Count + BALL_OFFSET
+        );
+
+        _ball.Pause();
+
+        AddChild(_ball);
+    }
+
+    public void OnStartTimerTimeout() {
+        _ball.Resume();
     }
 }

@@ -9,7 +9,10 @@ public partial class Ball : CharacterBody2D
     public const float BALL_SIZE = 20;
 
     // Current speed multiplier
-    private float SpeedMultiplier { get; set; } = 1;
+    private float _speedMultiplier = 1;
+
+    // Is the node paused?
+    private bool _isPaused = false;
 
     public override void _Ready()
     {
@@ -19,11 +22,15 @@ public partial class Ball : CharacterBody2D
     // Gets the effective speed
     private float GetEffectiveSpeed()
     {
-        return BASE_SPEED * SpeedMultiplier;
+        return BASE_SPEED * _speedMultiplier;
     }
 
     public override void _Process(double delta)
     {
+        if (_isPaused) {
+            return;
+        }
+
         var collision = MoveAndCollide(Velocity * GetEffectiveSpeed());
 
         if (collision != null)
@@ -80,5 +87,13 @@ public partial class Ball : CharacterBody2D
                 }
             }
         }
+    }
+
+    public void Pause() {
+        _isPaused = true;
+    }
+
+    public void Resume() {
+        _isPaused = false;
     }
 }
