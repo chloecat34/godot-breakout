@@ -13,7 +13,7 @@ public partial class Ball : CharacterBody2D
 
     public override void _Ready()
     {
-        Velocity = new Vector2(1, 1).Normalized();
+        Velocity = new Vector2((float)0.5, 1).Normalized();
     }
 
     // Gets the effective speed
