@@ -27,6 +27,10 @@ public partial class GameScene : Node2D
 
     private Ball _ball;
 
+    private Label _scoreLabel;
+
+    private int _score;
+
     public override void _Ready()
     {
         for (int i = 0; i < BrickLayers.Count; i++)
@@ -37,13 +41,17 @@ public partial class GameScene : Node2D
 
             for (float x = 0; x < GameConstants.GAME_WIDTH; x += Brick.BRICK_WIDTH)
             {
-                var brick = brickScene.Instantiate<Node2D>();
+                var brick = brickScene.Instantiate<Brick>();
                 brick.Position = new Vector2(x, yValue);
+                brick.BrickHit += OnBrickHit;
                 AddChild(brick);
             }
         }
 
         SetUpBall();
+
+        // Set up node references
+        _scoreLabel = GetNode<Label>("%GameScoreLabel");
     }
 
     // Sets up the ball
@@ -61,7 +69,14 @@ public partial class GameScene : Node2D
         AddChild(_ball);
     }
 
-    public void OnStartTimerTimeout() {
+    public void OnStartTimerTimeout()
+    {
         _ball.Resume();
+    }
+
+    private void OnBrickHit(int score)
+    {
+        _score += score;
+        _scoreLabel.Text = $"Score: {_score}";
     }
 }

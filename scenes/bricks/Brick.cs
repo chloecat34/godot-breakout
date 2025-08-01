@@ -3,26 +3,32 @@ using System;
 
 public partial class Brick : StaticBody2D
 {
-	public const float BRICK_WIDTH = 60;
-	public const float BRICK_HEIGHT = 20;
 
-	// Score gotten from breaking a brick
-	[Export]
-	public int Score = 0;
+    // Signal for the brick being hit
+    [Signal]
+    public delegate void BrickHitEventHandler(int score);
 
-	// Color for the brick
-	[Export]
-	public Color Color;
+    public const float BRICK_WIDTH = 60;
+    public const float BRICK_HEIGHT = 20;
 
-	public override void _Ready()
-	{
-		GetNode<ColorRect>("ColorRect").Color = Color;
-	}
+    // Score gotten from breaking a brick
+    [Export]
+    public int Score = 0;
 
-	// Runs when the brick is hit
-	public void OnHit() {
-		// TODO: Add to score
+    // Color for the brick
+    [Export]
+    public Color Color;
 
-		QueueFree();
-	}
+    public override void _Ready()
+    {
+        GetNode<ColorRect>("ColorRect").Color = Color;
+    }
+
+    // Runs when the brick is hit
+    public void OnHit()
+    {
+        EmitSignal(SignalName.BrickHit, Score);
+
+        QueueFree();
+    }
 }

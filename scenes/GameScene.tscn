@@ -1,4 +1,4 @@
-[gd_scene load_steps=13 format=3 uid="uid://pyouqlnrhc1v"]
+[gd_scene load_steps=14 format=3 uid="uid://pyouqlnrhc1v"]
 
 [ext_resource type="PackedScene" uid="uid://b1jflkp1ptftm" path="res://scenes/Paddle.tscn" id="1_vh257"]
 [ext_resource type="Script" uid="uid://dgs4imxio38tu" path="res://scenes/GameScene.cs" id="1_xy3my"]
@@ -10,6 +10,7 @@
 [ext_resource type="PackedScene" uid="uid://bws2pc3upfa6o" path="res://scenes/bricks/CyanBrick.tscn" id="6_6pl24"]
 [ext_resource type="PackedScene" uid="uid://b1vulepr175st" path="res://scenes/bricks/BlueBrick.tscn" id="7_w22tq"]
 [ext_resource type="PackedScene" uid="uid://b3xrdqeaqlgwq" path="res://scenes/Ball.tscn" id="10_yrli1"]
+[ext_resource type="FontFile" uid="uid://dmnoqtpp0h2w3" path="res://fonts/Michroma-Regular.ttf" id="11_j40tv"]
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_yrli1"]
 size = Vector2(40, 720)
@@ -27,6 +28,25 @@ offset_right = 720.0
 offset_bottom = 720.0
 mouse_filter = 2
 color = Color(0, 0, 0, 1)
+
+[node name="HBoxContainer" type="HBoxContainer" parent="."]
+custom_minimum_size = Vector2(720, 60)
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_right = 720.0
+offset_bottom = 60.0
+grow_horizontal = 2
+grow_vertical = 2
+alignment = 1
+
+[node name="GameScoreLabel" type="Label" parent="HBoxContainer"]
+unique_name_in_owner = true
+layout_mode = 2
+theme_override_fonts/font = ExtResource("11_j40tv")
+theme_override_font_sizes/font_size = 24
+text = "Score: 0"
+horizontal_alignment = 1
 
 [node name="Paddle" parent="." instance=ExtResource("1_vh257")]
 position = Vector2(310, 660)
