@@ -3,6 +3,10 @@ using System;
 
 public partial class Ball : CharacterBody2D
 {
+    // Signal for the ball going off screen
+    [Signal]
+    public delegate void BallOffScreenEventHandler();
+
     // Base speed
     public const float BASE_SPEED = 3;
 
@@ -87,6 +91,11 @@ public partial class Ball : CharacterBody2D
                     Velocity = new Vector2(Velocity.X, Velocity.Y - (float)0.25).Normalized();
                 }
             }
+        }
+
+        // Check if the ball is below the floor
+        if (Position.Y >= GameConstants.GAME_HEIGHT) {
+            EmitSignal(SignalName.BallOffScreen);
         }
     }
 

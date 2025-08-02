@@ -1,13 +1,15 @@
-[gd_scene load_steps=4 format=3 uid="uid://sgk2tjk01tlf"]
+[gd_scene load_steps=5 format=3 uid="uid://sgk2tjk01tlf"]
 
 [ext_resource type="Script" uid="uid://813hfggw83i8" path="res://scenes/MainScene.cs" id="1_echbf"]
 [ext_resource type="PackedScene" uid="uid://bv3h724h6nwqy" path="res://scenes/TitleScreen.tscn" id="2_ibiss"]
 [ext_resource type="PackedScene" uid="uid://pyouqlnrhc1v" path="res://scenes/GameScene.tscn" id="3_c6dvc"]
+[ext_resource type="PackedScene" uid="uid://qy32fg6jbv5d" path="res://scenes/GameOverScene.tscn" id="4_611at"]
 
 [node name="MainScene" type="Node2D"]
 script = ExtResource("1_echbf")
 TitleScreenScene = ExtResource("2_ibiss")
 GameScene = ExtResource("3_c6dvc")
+GameOverScene = ExtResource("4_611at")
 
 [node name="Background" type="ColorRect" parent="."]
 offset_right = 720.0

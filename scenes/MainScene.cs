@@ -11,6 +11,9 @@ public partial class MainScene : Node2D
     [Export]
     public PackedScene GameScene;
 
+    [Export]
+    public PackedScene GameOverScene;
+
     // Current loaded scene (can be null if no scene is loaded)
     private Node2D _currentScene;
 
@@ -43,9 +46,24 @@ public partial class MainScene : Node2D
         RemoveChild(_currentScene);
 
         var gameScene = GameScene.Instantiate<GameScene>();
+        gameScene.GameOver += OnGameOver;
 
         _currentScene = gameScene;
 
         AddChild(_currentScene);
+    }
+
+    private void OnGameOver(int score)
+    {
+        // Go to the game over screen
+        RemoveChild(_currentScene);
+
+        var gameOverScene = GameOverScene.Instantiate<GameOverScene>();
+        _currentScene = gameOverScene;
+
+        AddChild(_currentScene);
+
+        // Set the score (this needs to be done after adding it to the main scene so that _Ready can be called to get the label)
+        gameOverScene.SetScore(score);
     }
 }

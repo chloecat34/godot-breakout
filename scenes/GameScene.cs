@@ -11,6 +11,10 @@ public enum GameState
 
 public partial class GameScene : Node2D
 {
+    // Signal for the end of the game
+    [Signal]
+    public delegate void GameOverEventHandler(int score);
+
     private const float BRICKS_OFFSET = 100;
 
     // Offset from the bricks to the ball
@@ -72,12 +76,15 @@ public partial class GameScene : Node2D
 
         _ball.Pause();
 
+        _ball.BallOffScreen += OnBallOffScreen;
+
         AddChild(_ball);
     }
 
     public void OnStartTimerTimeout()
     {
         _ball.Resume();
+        _state = GameState.Playing;
     }
 
     private void OnBrickHit(int score, int speedBoost)
@@ -85,12 +92,18 @@ public partial class GameScene : Node2D
         _score += score;
         _scoreLabel.Text = $"Score: {_score}";
 
+        // Only apply the speed boost if that boost hasn't been reached yet.
         if (speedBoost > _brickSpeedBoost)
         {
             _brickSpeedBoost = speedBoost;
 
-            // Speed up ball
+            // Speed up ball once you hit bricks further in
             _ball.SpeedMultiplier = (float)Math.Pow(BRICK_SPEED_MULTI, _brickSpeedBoost);
         }
+    }
+
+    private void OnBallOffScreen()
+    {
+        EmitSignal(SignalName.GameOver, _score);
     }
 }

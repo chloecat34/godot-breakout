@@ -6,7 +6,7 @@ public partial class Brick : StaticBody2D
 
     // Signal for the brick being hit
     [Signal]
-    public delegate void BrickHitEventHandler(int score, int speedBoosst);
+    public delegate void BrickHitEventHandler(int score, int speedBoost);
 
     public const float BRICK_WIDTH = 60;
     public const float BRICK_HEIGHT = 20;
@@ -19,7 +19,11 @@ public partial class Brick : StaticBody2D
     [Export]
     public Color Color;
 
-	// How the brick should affect the speed (in terms of tiers)
+	/**
+	This property affects how much hitting this tier of brick for the first time speeds up the ball.
+
+	The ball speed boost from bricks has an exponential formula based on the highest tier reached.
+	*/
 	[Export(PropertyHint.Range, "0,5,")]
 	public int BrickSpeedBoost { get; set; }
 
