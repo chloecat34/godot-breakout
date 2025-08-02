@@ -59,6 +59,7 @@ public partial class MainScene : Node2D
         RemoveChild(_currentScene);
 
         var gameOverScene = GameOverScene.Instantiate<GameOverScene>();
+        gameOverScene.RestartGame += OnStartGame;
         _currentScene = gameOverScene;
 
         AddChild(_currentScene);
