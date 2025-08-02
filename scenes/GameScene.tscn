@@ -75,6 +75,24 @@ shape = SubResource("RectangleShape2D_j40tv")
 
 [node name="StartTimer" type="Timer" parent="."]
 wait_time = 0.2
+one_shot = true
 autostart = true
 
+[node name="RoundTimer" type="Timer" parent="."]
+wait_time = 2.0
+one_shot = true
+
+[node name="RoundsDisplay" type="CenterContainer" parent="."]
+visible = false
+offset_right = 720.0
+offset_bottom = 720.0
+
+[node name="RoundsDisplayLabel" type="Label" parent="RoundsDisplay"]
+unique_name_in_owner = true
+layout_mode = 2
+theme_override_fonts/font = ExtResource("11_j40tv")
+theme_override_font_sizes/font_size = 36
+text = "Round 1 Complete!"
+
 [connection signal="timeout" from="StartTimer" to="." method="OnStartTimerTimeout"]
+[connection signal="timeout" from="RoundTimer" to="." method="OnRoundTimerTimeout"]

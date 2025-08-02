@@ -1,14 +1,6 @@
 using Godot;
 using System;
 
-// Current state of the game
-public enum GameState
-{
-    NotStarted, // In between rounds
-    Playing, // Currently active
-    Paused
-}
-
 public partial class GameScene : Node2D
 {
     // Signal for the end of the game
@@ -23,14 +15,18 @@ public partial class GameScene : Node2D
     // Speed multiplier for a brick per upgrade
     private const float BRICK_SPEED_MULTI = 1.2F;
 
+    // Speed multiplier for each round
+    private const float ROUND_SPEED_MULTI = 1.1F;
+
+    // Points per completed round
+    private const int ROUND_BONUS = 100;
+
     // Layers of bricks to display, from top to bottom.
     [Export]
     public Godot.Collections.Array<PackedScene> BrickLayers;
 
     [Export]
     public PackedScene BallScene;
-
-    private GameState _state = GameState.NotStarted;
 
     private Ball _ball;
 
@@ -41,8 +37,33 @@ public partial class GameScene : Node2D
     // Current tier of brick speed boost
     private int _brickSpeedBoost;
 
+    // Track the number of bricks currently on the screen
+    private int _brickCount;
+
+    // Number of rounds completed
+    private int _roundsCompleted = 0;
+
+    private Control _roundsDisplay;
+
+    private Label _roundsLabel;
+
     public override void _Ready()
     {
+        SetUpGame();
+
+        // Set up node references
+        _scoreLabel = GetNode<Label>("%GameScoreLabel");
+        _roundsDisplay = GetNode<Control>("RoundsDisplay");
+        _roundsLabel = GetNode<Label>("%RoundsDisplayLabel");
+    }
+
+    // Sets up the game
+    private void SetUpGame()
+    {
+        // Set up the bricks first
+        _brickCount = 0;
+        _brickSpeedBoost = 0;
+
         for (int i = 0; i < BrickLayers.Count; i++)
         {
             float yValue = BRICKS_OFFSET + i * Brick.BRICK_HEIGHT;
@@ -55,13 +76,11 @@ public partial class GameScene : Node2D
                 brick.Position = new Vector2(x, yValue);
                 brick.BrickHit += OnBrickHit;
                 AddChild(brick);
+                _brickCount++;
             }
         }
 
         SetUpBall();
-
-        // Set up node references
-        _scoreLabel = GetNode<Label>("%GameScoreLabel");
     }
 
     // Sets up the ball
@@ -74,6 +93,8 @@ public partial class GameScene : Node2D
             BRICKS_OFFSET + Brick.BRICK_HEIGHT * BrickLayers.Count + BALL_OFFSET
         );
 
+        _ball.SpeedMultiplier = BallSpeedMultiplier();
+
         _ball.Pause();
 
         _ball.BallOffScreen += OnBallOffScreen;
@@ -81,16 +102,29 @@ public partial class GameScene : Node2D
         AddChild(_ball);
     }
 
-    public void OnStartTimerTimeout()
+    private void OnStartTimerTimeout()
     {
         _ball.Resume();
-        _state = GameState.Playing;
+    }
+
+    // Adds to the score
+    private void AddScore(int score)
+    {
+        _score += score;
+        _scoreLabel.Text = $"Score: {_score}";
+    }
+
+    // Gets the speed multiplier for the ball
+    private float BallSpeedMultiplier()
+    {
+        return (float)Math.Pow(BRICK_SPEED_MULTI, _brickSpeedBoost) * (float)Math.Pow(ROUND_SPEED_MULTI, _roundsCompleted);
     }
 
     private void OnBrickHit(int score, int speedBoost)
     {
-        _score += score;
-        _scoreLabel.Text = $"Score: {_score}";
+        AddScore(score);
+
+        _brickCount--;
 
         // Only apply the speed boost if that boost hasn't been reached yet.
         if (speedBoost > _brickSpeedBoost)
@@ -98,12 +132,45 @@ public partial class GameScene : Node2D
             _brickSpeedBoost = speedBoost;
 
             // Speed up ball once you hit bricks further in
-            _ball.SpeedMultiplier = (float)Math.Pow(BRICK_SPEED_MULTI, _brickSpeedBoost);
+            _ball.SpeedMultiplier = BallSpeedMultiplier();
+        }
+
+        // Check if we are out of bricks
+        if (_brickCount == 0)
+        {
+            OnFinishRound();
         }
     }
 
     private void OnBallOffScreen()
     {
         EmitSignal(SignalName.GameOver, _score);
+    }
+
+    // Round is finished
+    private void OnFinishRound()
+    {
+        _roundsCompleted++;
+        RemoveChild(_ball);
+
+        // Add the bonus for completing the round
+        AddScore(ROUND_BONUS * _roundsCompleted);
+
+        // Make the rounds display visible
+        _roundsLabel.Text = $"Round {_roundsCompleted} complete!";
+        _roundsDisplay.Visible = true;
+
+        // Start the timer for the next round
+        GetNode<Timer>("RoundTimer").Start();
+    }
+
+    private void OnRoundTimerTimeout()
+    {
+        // Hide the rounds display
+        _roundsDisplay.Visible = false;
+
+        // Now start the next round
+        SetUpGame();
+        GetNode<Timer>("StartTimer").Start();
     }
 }

@@ -21,7 +21,7 @@ public partial class GameOverScene : Node2D
         _scoreLabel.Text = $"Score: {_score}";
     }
 
-    public void OnRestartButtonPressed()
+    private void OnRestartButtonPressed()
     {
         EmitSignal(SignalName.RestartGame);
     }
