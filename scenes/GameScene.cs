@@ -43,9 +43,15 @@ public partial class GameScene : Node2D
     // Number of rounds completed
     private int _roundsCompleted = 0;
 
+    private bool _isPaused = false;
+
     private Control _roundsDisplay;
 
     private Label _roundsLabel;
+
+    private Paddle _paddle;
+
+    private Timer _startTimer, _roundTimer;
 
     public override void _Ready()
     {
@@ -55,6 +61,20 @@ public partial class GameScene : Node2D
         _scoreLabel = GetNode<Label>("%GameScoreLabel");
         _roundsDisplay = GetNode<Control>("RoundsDisplay");
         _roundsLabel = GetNode<Label>("%RoundsDisplayLabel");
+        _paddle = GetNode<Paddle>("Paddle");
+        _startTimer = GetNode<Timer>("StartTimer");
+        _roundTimer = GetNode<Timer>("RoundTimer");
+    }
+
+    public override void _Process(double delta)
+    {
+        if (Input.IsActionJustPressed("Pause")) {
+            if (_isPaused) {
+                Resume();
+            } else {
+                Pause();
+            }
+        }
     }
 
     // Sets up the game
@@ -161,7 +181,7 @@ public partial class GameScene : Node2D
         _roundsDisplay.Visible = true;
 
         // Start the timer for the next round
-        GetNode<Timer>("RoundTimer").Start();
+        _roundTimer.Start();
     }
 
     private void OnRoundTimerTimeout()
@@ -172,5 +192,23 @@ public partial class GameScene : Node2D
         // Now start the next round
         SetUpGame();
         GetNode<Timer>("StartTimer").Start();
+    }
+
+    private void Pause() {
+        _isPaused = true;
+        _paddle.Pause();
+        _startTimer.Paused = true;
+        _roundTimer.Paused = true;
+
+        _ball?.Pause();
+    }
+
+    private void Resume() {
+        _isPaused = false;
+        _paddle.Resume();
+        _startTimer.Paused = false;
+        _roundTimer.Paused = false;
+
+        _ball?.Resume();
     }
 }

@@ -6,8 +6,12 @@ public partial class Paddle : CharacterBody2D
     private const float SPEED = 500;
     private const float PADDLE_WIDTH = 100;
 
+    private bool _isPaused;
+
     public override void _Process(double delta)
     {
+        if (_isPaused) return;
+
         if (Input.IsActionPressed("Left"))
         {
             Velocity = SPEED * Vector2.Left;
@@ -32,5 +36,13 @@ public partial class Paddle : CharacterBody2D
         {
             Position = new Vector2(GameConstants.GAME_WIDTH - PADDLE_WIDTH, Position.Y);
         }
+    }
+
+    public void Pause() {
+        _isPaused = true;
+    }
+
+    public void Resume() {
+        _isPaused = false;
     }
 }
