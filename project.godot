@@ -15,6 +15,10 @@ run/main_scene="uid://sgk2tjk01tlf"
 config/features=PackedStringArray("4.4", "C#", "GL Compatibility")
 config/icon="res://icon.svg"
 
+[autoload]
+
+HighscoreTracker="*res://HighscoreTracker.cs"
+
 [display]
 
 window/size/viewport_width=720
