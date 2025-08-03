@@ -1,4 +1,4 @@
-[gd_scene load_steps=15 format=3 uid="uid://pyouqlnrhc1v"]
+[gd_scene load_steps=16 format=3 uid="uid://pyouqlnrhc1v"]
 
 [ext_resource type="PackedScene" uid="uid://b1jflkp1ptftm" path="res://scenes/Paddle.tscn" id="1_vh257"]
 [ext_resource type="Script" uid="uid://dgs4imxio38tu" path="res://scenes/GameScene.cs" id="1_xy3my"]
@@ -12,6 +12,7 @@
 [ext_resource type="PackedScene" uid="uid://dk215nelpjmxe" path="res://scenes/PauseScreen.tscn" id="9_6pl24"]
 [ext_resource type="PackedScene" uid="uid://b3xrdqeaqlgwq" path="res://scenes/Ball.tscn" id="10_yrli1"]
 [ext_resource type="FontFile" uid="uid://dmnoqtpp0h2w3" path="res://fonts/Michroma-Regular.ttf" id="11_j40tv"]
+[ext_resource type="AudioStream" uid="uid://u0qykm8vcygw" path="res://sounds/level_clear.mp3" id="13_w22tq"]
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_yrli1"]
 size = Vector2(40, 720)
@@ -99,6 +100,9 @@ text = "Round 1 Complete!"
 
 [node name="PauseScreen" parent="." instance=ExtResource("9_6pl24")]
 visible = false
+
+[node name="RoundClearSound" type="AudioStreamPlayer" parent="."]
+stream = ExtResource("13_w22tq")
 
 [connection signal="timeout" from="StartTimer" to="." method="OnStartTimerTimeout"]
 [connection signal="timeout" from="RoundTimer" to="." method="OnRoundTimerTimeout"]

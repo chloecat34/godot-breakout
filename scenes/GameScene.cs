@@ -184,6 +184,9 @@ public partial class GameScene : Node2D
         // Add the bonus for completing the round
         AddScore(ROUND_BONUS * _roundsCompleted);
 
+        // Bonus sound effect
+        GetNode<AudioStreamPlayer>("RoundClearSound").Play();
+
         // Make the rounds display visible
         _roundsLabel.Text = $"Round {_roundsCompleted} complete!";
         _roundsDisplay.Visible = true;
