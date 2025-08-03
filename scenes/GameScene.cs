@@ -53,10 +53,10 @@ public partial class GameScene : Node2D
 
     private Timer _startTimer, _roundTimer;
 
+    private Node2D _pauseScreen, _bricks;
+
     public override void _Ready()
     {
-        SetUpGame();
-
         // Set up node references
         _scoreLabel = GetNode<Label>("%GameScoreLabel");
         _roundsDisplay = GetNode<Control>("RoundsDisplay");
@@ -64,14 +64,22 @@ public partial class GameScene : Node2D
         _paddle = GetNode<Paddle>("Paddle");
         _startTimer = GetNode<Timer>("StartTimer");
         _roundTimer = GetNode<Timer>("RoundTimer");
+        _pauseScreen = GetNode<Node2D>("PauseScreen");
+        _bricks = GetNode<Node2D>("Bricks");
+
+        SetUpGame();
     }
 
     public override void _Process(double delta)
     {
-        if (Input.IsActionJustPressed("Pause")) {
-            if (_isPaused) {
+        if (Input.IsActionJustPressed("Pause"))
+        {
+            if (_isPaused)
+            {
                 Resume();
-            } else {
+            }
+            else
+            {
                 Pause();
             }
         }
@@ -95,7 +103,7 @@ public partial class GameScene : Node2D
                 var brick = brickScene.Instantiate<Brick>();
                 brick.Position = new Vector2(x, yValue);
                 brick.BrickHit += OnBrickHit;
-                AddChild(brick);
+                _bricks.AddChild(brick);
                 _brickCount++;
             }
         }
@@ -194,21 +202,35 @@ public partial class GameScene : Node2D
         GetNode<Timer>("StartTimer").Start();
     }
 
-    private void Pause() {
+    private void Pause()
+    {
         _isPaused = true;
         _paddle.Pause();
         _startTimer.Paused = true;
         _roundTimer.Paused = true;
+        _pauseScreen.Visible = true;
 
-        _ball?.Pause();
+        if (_ball != null)
+        {
+            _ball.Visible = false;
+            _ball.Pause();
+
+        }
     }
 
-    private void Resume() {
+    private void Resume()
+    {
         _isPaused = false;
         _paddle.Resume();
         _startTimer.Paused = false;
         _roundTimer.Paused = false;
+        _pauseScreen.Visible = false;
 
-        _ball?.Resume();
+        if (_ball != null)
+        {
+            _ball.Visible = true;
+            _ball.Resume();
+
+        }
     }
 }
