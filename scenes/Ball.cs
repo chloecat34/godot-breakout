@@ -7,6 +7,10 @@ public partial class Ball : CharacterBody2D
     [Signal]
     public delegate void BallOffScreenEventHandler();
 
+    // Signal for the ball colliding with an object
+    [Signal]
+    public delegate void BallCollideEventHandler();
+
     // Base speed
     public const float BASE_SPEED = 3;
 
@@ -47,6 +51,7 @@ public partial class Ball : CharacterBody2D
             if (collider is Brick)
             {
                 (collider as Brick).OnHit();
+                EmitSignal(SignalName.BallCollide);
             }
             else if (collider is Paddle)
             {

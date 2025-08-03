@@ -126,6 +126,7 @@ public partial class GameScene : Node2D
         _ball.Pause();
 
         _ball.BallOffScreen += OnBallOffScreen;
+        _ball.BallCollide += OnBallCollide;
 
         AddChild(_ball);
     }
@@ -235,5 +236,10 @@ public partial class GameScene : Node2D
             _ball.Resume();
 
         }
+    }
+
+    private void OnBallCollide()
+    {
+        GetNode<AudioStreamPlayer>("BeepSound").Play(0.05F);
     }
 }
