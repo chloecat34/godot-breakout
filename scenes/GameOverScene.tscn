@@ -1,7 +1,8 @@
-[gd_scene load_steps=7 format=3 uid="uid://qy32fg6jbv5d"]
+[gd_scene load_steps=8 format=3 uid="uid://qy32fg6jbv5d"]
 
 [ext_resource type="Script" uid="uid://cvneivjq3gena" path="res://scenes/GameOverScene.cs" id="1_7kyk7"]
 [ext_resource type="FontFile" uid="uid://dmnoqtpp0h2w3" path="res://fonts/Michroma-Regular.ttf" id="1_o7x5s"]
+[ext_resource type="AudioStream" uid="uid://d2e308at3ir63" path="res://sounds/lose.mp3" id="3_tgqjs"]
 
 [sub_resource type="StyleBoxEmpty" id="StyleBoxEmpty_7kyk7"]
 
@@ -112,5 +113,9 @@ theme_override_styles/pressed = SubResource("StyleBoxFlat_1ubts")
 theme_override_styles/normal = SubResource("StyleBoxFlat_y2xdt")
 text = "Restart
 "
+
+[node name="LoseAudio" type="AudioStreamPlayer" parent="."]
+stream = ExtResource("3_tgqjs")
+autoplay = true
 
 [connection signal="pressed" from="VBoxContainer/MarginContainer3/HBoxContainer/RestartButton" to="." method="OnRestartButtonPressed"]
